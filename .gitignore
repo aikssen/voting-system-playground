@@ -1,0 +1,22 @@
+.env
+.env.local
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+node_modules/
+dist/
+coverage/
+
+# Go
+backend/api
+backend/data/
+*.test
+*.out
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,46 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: soundflow-api:latest
+    restart: unless-stopped
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required (min 32 bytes)}
+      PORT: "3000"
+      DB_PATH: /data/soundflow.db
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      BCRYPT_COST: ${BCRYPT_COST:-12}
+      BODY_LIMIT_KIB: ${BODY_LIMIT_KIB:-16}
+      RATE_BURST: ${RATE_BURST:-10}
+      RATE_REFILL_SECONDS: ${RATE_REFILL_SECONDS:-2}
+      SHUTDOWN_WAIT_SECONDS: ${SHUTDOWN_WAIT_SECONDS:-15}
+      JWT_EXPIRY_HOURS: ${JWT_EXPIRY_HOURS:-24}
+    volumes:
+      - soundflow_sqlite:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    ports:
+      - "3000:3000"
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: soundflow-web:latest
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      VITE_API_BASE: /api/v1
+    ports:
+      - "5173:5173"
+
+volumes:
+  soundflow_sqlite:

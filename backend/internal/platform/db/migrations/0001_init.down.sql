@@ -1,0 +1,9 @@
+DROP INDEX IF EXISTS idx_votes_created_at;
+DROP INDEX IF EXISTS idx_votes_fr_id;
+DROP TABLE IF EXISTS votes;
+DROP INDEX IF EXISTS idx_fr_normalized_title;
+DROP INDEX IF EXISTS idx_fr_author_id;
+DROP INDEX IF EXISTS idx_fr_created_at;
+DROP TABLE IF EXISTS feature_requests;
+DROP INDEX IF EXISTS idx_users_email;
+DROP TABLE IF EXISTS users;
